@@ -1,2 +1,153 @@
-# CoFA(Cross-Conditioned Force-Action Flows)
+# CoFA · Cross-Conditioned Force-Action Flows for Contact-Rich Manipulation
 
+**AAAI 2027 · Main Technical Track**<br>
+Yejun Kim, Sunyub Kim, Chanyong Heo, Yusung Kim<br>
+Sungkyunkwan University
+
+[Project page](https://mik-nuj.github.io/CoFA-project/) · [Paper on OpenReview](https://openreview.net/forum?id=9dVAWYcdA0) · [Robot videos](https://mik-nuj.github.io/CoFA-project/#tasks) · [Quick start](#quick-start) · [Citation](#citation)
+
+CoFA is a JAX/Flax policy for contact-rich robot manipulation. It jointly generates an action chunk and a latent representation of future force/torque (F/T) observations. At each integration step, the action flow and the future-F/T flow condition on each other's current state. A mixture of experts uses the current F/T history and the evolving latent to adapt the action field.
+
+![CoFA architecture showing the camera, proprioception, and F/T encoders, the two cross-conditioned flows, and the action mixture of experts.](docs/cofa-architecture.webp)
+
+This repository includes the policy, data converter, training and offline inference scripts, and **one USB insertion demonstration**. The full training datasets, trained CoFA checkpoints, external baselines, and lab-specific robot control software are outside this release.
+
+## Quick start
+
+The example was tested on Linux with Python 3.12 and CPU JAX. Git is needed to install the pinned FlaxModels revision.
+
+```bash
+git clone https://github.com/mik-nuj/CoFA.git
+cd CoFA
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+The default visual encoder downloads ImageNet ResNet-18 weights on first use and caches them under `~/.cache/cofa/`. Allow about 605 MiB for the example checkpoint. The first JAX update includes compilation time.
+
+### 1. Train for one step
+
+```bash
+python scripts/train_cofa.py \
+  --data-dir data/example_hdf5/USB \
+  --save-dir runs/usb-smoke \
+  --steps 1 --batch-size 2 \
+  --log-interval 1 --save-interval 1
+```
+
+The run writes `params_1.pkl`, `config.json`, and `normalization.npz` to `runs/usb-smoke/`. Keep these files together. The example checks that training and checkpointing work. Reproducing the real-robot results requires the full demonstrations and evaluation setup.
+
+### 2. Run offline inference
+
+```bash
+python scripts/infer_cofa.py \
+  --checkpoint runs/usb-smoke/params_1.pkl \
+  --data-dir data/example_hdf5/USB \
+  --output runs/usb-smoke/actions.npz \
+  --num-samples 2
+```
+
+Inference samples observations from HDF5 and reuses the training run's state and F/T statistics. Both flows start from Gaussian noise. The future-F/T latent stays inside the policy. The script saves normalized action chunks and sends no commands to a robot.
+
+| Array | Shape in this example | Meaning |
+| --- | --- | --- |
+| `actions` | `(2, 35)` | Five 7D actions for the active right arm |
+| `padded_actions` | `(2, 70)` | Five 14D actions in the padded dual-arm layout |
+
+```python
+import numpy as np
+
+with np.load("runs/usb-smoke/actions.npz") as result:
+    right = result["actions"].reshape(2, 5, 7)
+    padded = result["padded_actions"].reshape(2, 5, 14)
+    assert np.isfinite(right).all()
+    np.testing.assert_array_equal(right, padded[..., 7:14])
+```
+
+## Data format
+
+The [USB example](data/example_hdf5/USB) contains **143 consecutive transitions** in two ordered HDF5 files. Keep both parts in the same directory. The loader concatenates them in filename order, and the episode ends at the last transition of the second file. No manual merge or preprocessing is needed.
+
+The following shapes describe one transition. The same observation keys appear under `next_observations/`.
+
+| HDF5 key | Shape | Contents |
+| --- | --- | --- |
+| `observations/image_front` | `(128, 128, 3)` | Front RGB image |
+| `observations/image_wrist_right` | `(128, 128, 3)` | Right wrist RGB image |
+| `observations/state` | `(38,)` | 19 state values per arm, left then right |
+| `observations/ft_history` | `(10, 6)` | Ten six-axis F/T samples per control frame |
+| `actions` | `(14,)` | 7 action values per arm, left then right |
+| `rewards`, `terminals` | `(1,)` each | Reward and episode-end flag |
+
+The default `both_third` configuration uses the front and right wrist cameras. One 10 Hz observation contains ten F/T readings at 100 Hz. During training, the sampler builds the future-F/T target from the next five control frames. It repeats the terminal transition at episode boundaries and masks padded action steps.
+
+### Convert your own demonstrations
+
+Use trusted pickle files for demonstrations and checkpoints. Each raw `.pkl` file should contain a list of transitions with `observations`, `next_observations`, `actions`, `rewards`, `dones`, and `infos`. The converter uses `infos["succeed"]` to split successful episodes. Each observation contains `front_cam` and `right_wrist_cam` with shape `(1, H, W, 3)`, `state` with 38 values, and `right_force_history` with shape `(1, 10, 6)`.
+
+```bash
+python scripts/preprocess_qc_ft_history.py \
+  --input-dir /path/to/raw/USB \
+  --output-dir data/USB \
+  --resize
+```
+
+Use distinct input filenames. The converter writes one HDF5 file per input stem into a single directory.
+
+## Training on a full task
+
+For USB insertion, point the training script to your converted demonstrations.
+
+```bash
+python scripts/train_cofa.py \
+  --data-dir data/USB \
+  --save-dir runs/usb \
+  --steps 30000 --batch-size 128 \
+  --horizon 5 --arm-type both_third --seed 0
+```
+
+The default model uses a 128D GRU representation for F/T, an exponential moving average target encoder, two action experts, a future-flow loss weight of 0.5, and ten integration steps. Training samples the two flow times independently. Inference advances the two states together.
+
+The [four-task runner](scripts/run_4task_40_check.sh) trains a separate policy for each task. Set all four dataset paths. Use `MODE=smoke` for a short check or `MODE=full` for the schedules below.
+
+```bash
+DATA_USB_40=data/USB \
+DATA_BOX_40=data/Box \
+DATA_WIPING_40=data/Wiping \
+DATA_BNC_40=data/BNC \
+MODE=full bash scripts/run_4task_40_check.sh
+```
+
+| Task | Training updates in full mode | Reported real-robot successes |
+| --- | ---: | ---: |
+| Box flipping | 25,000 | 18 / 20 |
+| Board wiping | 50,000 | 15 / 20 |
+| USB insertion | 30,000 | 17 / 20 |
+| BNC assembly | 60,000 | 16 / 20 |
+
+The paper reports **82.5%** success (66/80) using 40 demonstrations per task. See the [experimental results](https://mik-nuj.github.io/CoFA-project/#results) for comparisons.
+
+## Code guide
+
+| File | Role |
+| --- | --- |
+| [agents/cofa_agent.py](agents/cofa_agent.py) | Flow matching objectives, training update, and coupled inference |
+| [utils/networks.py](utils/networks.py) | Future-F/T predictor, AdaLN blocks, and mixture-of-experts actor |
+| [utils/encoders.py](utils/encoders.py) | Camera and state encoders |
+| [utils/datasets.py](utils/datasets.py) | Sequence sampling, F/T windows, and boundary masks |
+| [utils/datasets_loader.py](utils/datasets_loader.py) | HDF5 loading, normalization, and action transforms |
+| [scripts/](scripts/) | Data conversion, training, and offline inference |
+
+## Citation
+
+If you use CoFA in your research, please cite the paper.
+
+```bibtex
+@inproceedings{kim2027cofa,
+  title     = {Cross-Conditioned Force-Action Flows for Contact-Rich Manipulation},
+  author    = {Kim, Yejun and Kim, Sunyub and Heo, Chanyong and Kim, Yusung},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}
+```

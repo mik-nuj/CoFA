@@ -1,0 +1,14 @@
+absl-py
+chex==0.1.92
+distrax==0.1.9
+flax==0.12.8
+flaxmodels @ git+https://github.com/matthias-wright/flaxmodels.git@09bc77215032375d124e3f1eba828dd89c80a850
+h5py
+jax==0.11.0
+jaxlib==0.11.0
+ml-collections
+numpy
+optax==0.2.8
+pillow
+tfp-nightly==0.26.0.dev20260801
+tqdm
