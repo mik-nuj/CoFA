@@ -119,13 +119,6 @@ DATA_BNC_40=data/BNC \
 MODE=full bash scripts/run_4task_40_check.sh
 ```
 
-| Task | Training updates in full mode | Reported real-robot successes |
-| --- | ---: | ---: |
-| Box flipping | 25,000 | 18 / 20 |
-| Board wiping | 50,000 | 15 / 20 |
-| USB insertion | 30,000 | 17 / 20 |
-| BNC assembly | 60,000 | 16 / 20 |
-
 The paper reports **82.5%** success (66/80) using 40 demonstrations per task. See the [experimental results](https://mik-nuj.github.io/CoFA-project/#results) for comparisons.
 
 ## Code guide
