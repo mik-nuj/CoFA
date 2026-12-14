@@ -1,10 +1,28 @@
-# CoFA · Cross-Conditioned Force-Action Flows for Contact-Rich Manipulation
+<div align="center">
 
-**AAAI 2027 · Main Technical Track**<br>
+# Cross-Conditioned Force-Action Flows<br>for Contact-Rich Manipulation
+
+## CoFA
+
+**Joint generation of robot actions and future force/torque representations**
+
 Yejun Kim, Sunyub Kim, Chanyong Heo, Yusung Kim<br>
 Sungkyunkwan University
 
-[Project page](https://mik-nuj.github.io/CoFA-project/) · [Paper on OpenReview](https://openreview.net/forum?id=9dVAWYcdA0) · [Robot videos](https://mik-nuj.github.io/CoFA-project/#tasks) · [Quick start](#quick-start) · [Citation](#citation)
+![AAAI 2027 Main Technical Track](https://img.shields.io/badge/AAAI_2027-Main_Technical_Track-214C8D)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![JAX 0.11.0](https://img.shields.io/badge/JAX-0.11.0-8257C6)
+![Flax 0.12.8](https://img.shields.io/badge/Flax-0.12.8-147D78)
+
+[Paper](https://openreview.net/forum?id=9dVAWYcdA0) · **[Project Page](https://mik-nuj.github.io/CoFA-project/)** · [Robot Videos](https://mik-nuj.github.io/CoFA-project/#tasks)
+
+<a href="https://mik-nuj.github.io/CoFA-project/">
+  <img src="docs/project-page-qr.svg" width="164" height="164" alt="Scan or click to open the CoFA project page">
+</a>
+
+[Install](#quick-start) · [Data](#data-format) · [Train](#training-on-a-full-task) · [Inference](#2-run-offline-inference) · [Citation](#citation)
+
+</div>
 
 CoFA is a JAX/Flax policy for contact-rich robot manipulation. It jointly generates an action chunk and a latent representation of future force/torque (F/T) observations. At each integration step, the action flow and the future-F/T flow condition on each other's current state. A mixture of experts uses the current F/T history and the evolving latent to adapt the action field.
 
