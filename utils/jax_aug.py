@@ -1,4 +1,7 @@
 # utils/jax_aug.py
+# Modified for CoFA to support batch cropping and color jitter on stacked
+# robot observations. The DeepMind augmentation code below is Apache-2.0.
+# See THIRD_PARTY_NOTICES.md and LICENSES/Apache-2.0.txt.
 from functools import partial
 import jax
 import jax.numpy as jnp

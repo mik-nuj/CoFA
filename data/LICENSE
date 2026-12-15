@@ -1,0 +1,59 @@
+CoFA USB Example Data License
+Version 1.0
+
+Scope
+
+This license applies to the single USB insertion demonstration distributed
+in the following two files, relative to this data/ directory.
+
+  example_hdf5/USB/usb_1_demos_part01.h5
+  example_hdf5/USB/usb_1_demos_part02.h5
+
+Each rights holder grants permission only to the extent of the copyright,
+database rights and related rights that holder is authorized to license.
+This license does not cover code, other datasets, the paper, figures,
+project-page videos or third-party materials.
+
+Permitted use
+
+You receive a worldwide, royalty-free, nonexclusive, nontransferable
+license to download, copy, process, annotate, transform and analyze the
+data for noncommercial research and education. This includes reproducing
+experiments and training, fine-tuning, benchmarking and evaluating models
+for those purposes. You may publish findings, aggregate statistics and
+descriptions of your methods that do not reproduce the protected data.
+
+Noncommercial means that the use is not primarily intended to secure
+commercial advantage or monetary compensation. This license does not
+authorize use of the data to develop, test or deploy commercial products
+or services, to provide paid services, or to train, fine-tune or evaluate
+models for a commercial purpose.
+
+Conditions
+
+Keep this license and all applicable copyright and attribution notices
+with your copies. Clearly label modified data. Please cite the CoFA paper
+listed in the repository README when publishing work using these data.
+
+You need prior written permission from the relevant rights holders or
+their authorized representatives for commercial use, sublicensing, or
+redistribution of the protected data, in whole or in part, including
+rehosting, sharing extracted frames or trajectories, and distributing
+modified versions or collections containing the data. You may direct
+others to https://github.com/mik-nuj/CoFA/tree/main/data/example_hdf5/USB.
+Direct permission inquiries to the corresponding author identified in
+the CoFA paper at https://mik-nuj.github.io/CoFA-project/.
+
+Nothing here limits rights under applicable law, separate licenses, or
+the GitHub Terms of Service, including viewing and forking on GitHub.
+These terms do not create exclusive rights over unprotected facts or
+independently collected data. All other rights are reserved.
+
+Disclaimer
+
+The data is provided "as is", without warranty of accuracy, completeness,
+fitness for a particular purpose, merchantability or noninfringement.
+Users are responsible for assessing any models trained on these data
+before real-world use. To the extent permitted by law, the rights holders
+and contributors accept no liability for loss, injury or damage arising
+from use of the data.

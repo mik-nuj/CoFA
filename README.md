@@ -11,6 +11,7 @@ Department of Artificial Intelligence, Sungkyunkwan University<br>
 Suwon, Republic of Korea
 
 ![AAAI 2027 Main Technical Track](https://img.shields.io/badge/AAAI_2027-Main_Technical_Track-214C8D)
+[![License – Noncommercial research and education](https://img.shields.io/badge/License-Noncommercial_Research_%26_Education-285A55)](#license)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![JAX 0.11.0](https://img.shields.io/badge/JAX-0.11.0-8257C6)
 ![Flax 0.12.8](https://img.shields.io/badge/Flax-0.12.8-147D78)
@@ -21,7 +22,7 @@ Suwon, Republic of Korea
   <img src="docs/project-page-qr.svg" width="164" height="164" alt="Scan or click to open the CoFA project page">
 </a>
 
-[Install](#quick-start) · [Data](#data-format) · [Train](#training-on-a-full-task) · [Inference](#2-run-offline-inference) · [Citation](#citation)
+[Install](#quick-start) · [Data](#data-format) · [Train](#training-on-a-full-task) · [Inference](#2-run-offline-inference) · [Citation](#citation) · [License](#license)
 
 </div>
 
@@ -87,7 +88,7 @@ with np.load("runs/usb-smoke/actions.npz") as result:
 
 ## Data format
 
-The [USB example](data/example_hdf5/USB) contains **143 consecutive transitions** in two ordered HDF5 files. Keep both parts in the same directory. The loader concatenates them in filename order, and the episode ends at the last transition of the second file. No manual merge or preprocessing is needed.
+The [USB example](data/example_hdf5/USB) is available under the [USB data license](data/LICENSE). It contains **143 consecutive transitions** in two ordered HDF5 files. Keep both parts in the same directory. The loader concatenates them in filename order, and the episode ends at the last transition of the second file. No manual merge or preprocessing is needed.
 
 The following shapes describe one transition. The same observation keys appear under `next_observations/`.
 
@@ -155,6 +156,14 @@ In the [controlled comparison](https://mik-nuj.github.io/CoFA-project/#controlle
 | [utils/datasets.py](utils/datasets.py) | Sequence sampling, F/T windows, and boundary masks |
 | [utils/datasets_loader.py](utils/datasets_loader.py) | HDF5 loading, normalization, and action transforms |
 | [scripts/](scripts/) | Data conversion, training, and offline inference |
+
+## License
+
+The [original CoFA code](LICENSE) and [USB example data](data/LICENSE) are available for **noncommercial research and education**. You may reproduce experiments, modify the code, process the data, train and evaluate models, and publish your findings for those purposes.
+
+Commercial use (including commercial model training) and redistribution of the covered code or data, including modified versions, require prior written permission from the relevant rights holders. You can link to this repository. GitHub viewing and forking rights and other applicable exceptions remain in effect.
+
+See the [third-party notices](THIRD_PARTY_NOTICES.md) for components with separate terms. The research licenses do not cover the paper, figures or videos. For permission inquiries, contact the corresponding author listed in the [paper](https://mik-nuj.github.io/CoFA-project/CoFA.pdf).
 
 ## Citation
 

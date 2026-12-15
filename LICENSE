@@ -1,0 +1,55 @@
+CoFA Noncommercial Research and Education License
+Version 1.0
+
+Scope
+
+This license covers original CoFA software in agents/, scripts/ and utils/
+in https://github.com/mik-nuj/CoFA. Each rights holder grants permission
+only for the rights that holder is authorized to license.
+
+Third-party code retains its original terms, including the portions
+identified in THIRD_PARTY_NOTICES.md. The USB example data is governed by
+data/LICENSE. This license does not cover the paper, figures, videos,
+separately obtained model weights or other assets.
+
+Permitted use
+
+You receive a worldwide, royalty-free, nonexclusive, nontransferable
+license to copy, run and modify the covered software for noncommercial
+research and education. This includes reproducing experiments, comparing
+methods, teaching, and training or evaluating models for these purposes.
+You may publish your research findings, including aggregate results and
+descriptions of your methods.
+
+Noncommercial means that the use is not primarily intended to secure
+commercial advantage or monetary compensation. This license does not
+authorize developing, testing or deploying a commercial product or
+service, providing paid services with the software, or training or
+evaluating models for a commercial purpose.
+
+Conditions
+
+Keep this license and all applicable copyright, attribution and third-party
+notices with your copies. Mark modifications so others can distinguish
+them from the original. Please cite the CoFA paper listed in README.md
+when publishing research that uses the software.
+
+You need prior written permission from the relevant rights holders or
+their authorized representatives for commercial use, sublicensing,
+redistribution of the covered software in source or binary form (including
+modified versions), or other uses outside this grant. You may share a link
+to the original repository. Direct permission inquiries to the corresponding
+author identified in the CoFA paper at https://mik-nuj.github.io/CoFA-project/.
+
+Nothing here limits rights under applicable law, separate licenses, or the
+GitHub Terms of Service, including viewing and forking on GitHub. This
+license grants no patent or trademark rights. All other rights are reserved.
+
+Safety and disclaimer
+
+The software is provided "as is", without warranty of any kind, including
+fitness for a particular purpose, merchantability and noninfringement.
+It is research software. Users are responsible for evaluating suitability
+and safety before any use on physical hardware. To the extent permitted
+by law, the rights holders and contributors accept no liability for any
+loss, injury or damage arising from use of the software.
