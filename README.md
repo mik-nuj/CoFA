@@ -6,15 +6,16 @@
 
 **Joint generation of robot actions and future force/torque representations**
 
-Yejun Kim, Sunyub Kim, Chanyong Heo, Yusung Kim<br>
-Sungkyunkwan University
+Yejun Kim, Sunyub Kim, Chanyong Heo, Yusung Kim (corresponding author)<br>
+Department of Artificial Intelligence, Sungkyunkwan University<br>
+Suwon, Republic of Korea
 
 ![AAAI 2027 Main Technical Track](https://img.shields.io/badge/AAAI_2027-Main_Technical_Track-214C8D)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![JAX 0.11.0](https://img.shields.io/badge/JAX-0.11.0-8257C6)
 ![Flax 0.12.8](https://img.shields.io/badge/Flax-0.12.8-147D78)
 
-[Paper](https://openreview.net/forum?id=9dVAWYcdA0) · **[Project Page](https://mik-nuj.github.io/CoFA-project/)** · [Robot Videos](https://mik-nuj.github.io/CoFA-project/#tasks)
+[Paper (PDF)](https://mik-nuj.github.io/CoFA-project/CoFA.pdf?v=1ae734c54564) · **[Project Page](https://mik-nuj.github.io/CoFA-project/)** · [Robot Videos](https://mik-nuj.github.io/CoFA-project/#tasks)
 
 <a href="https://mik-nuj.github.io/CoFA-project/">
   <img src="docs/project-page-qr.svg" width="164" height="164" alt="Scan or click to open the CoFA project page">
@@ -24,7 +25,7 @@ Sungkyunkwan University
 
 </div>
 
-CoFA is a JAX/Flax policy for contact-rich robot manipulation. It jointly generates an action chunk and a latent representation of future force/torque (F/T) observations. At each integration step, the action flow and the future-F/T flow condition on each other's current state. A mixture of experts uses the current F/T history and the evolving latent to adapt the action field.
+CoFA is a JAX/Flax policy for contact-rich robot manipulation. It jointly generates an action chunk and a latent representation of future force/torque (F/T) observations. At each integration step, the action flow and the future-F/T flow condition on each other's current state. At every step, a soft router uses the current F/T features, the evolving future-F/T latent, and both flow times to weight the action experts.
 
 ![CoFA architecture showing the camera, proprioception, and F/T encoders, the two cross-conditioned flows, and the action mixture of experts.](docs/cofa-architecture.webp)
 
@@ -128,9 +129,9 @@ python scripts/train_cofa.py \
   --horizon 5 --arm-type both_third --seed 0
 ```
 
-The default model uses a 128D GRU representation for F/T, an exponential moving average target encoder, two action experts, a future-flow loss weight of 0.5, and ten integration steps. Training samples the two flow times independently. Inference advances the two states together.
+The default model uses a 128D GRU representation for F/T, an EMA target encoder (new-encoder weight 0.005), two action experts, a future-flow loss weight of 0.5, and ten integration steps. Training samples the two flow times independently. Inference advances the two states together.
 
-The [four-task runner](scripts/run_4task_40_check.sh) trains a separate policy for each task. Set all four dataset paths. Use `MODE=smoke` for a short check or `MODE=full` for the schedules below.
+The [four-task runner](scripts/run_4task_40_check.sh) trains a separate policy for each task. Set all four dataset paths. Use `MODE=smoke` for a short check or `MODE=full` for the schedules in [Results on the real robot](#results-on-the-real-robot).
 
 ```bash
 DATA_USB_40=data/USB \
@@ -140,7 +141,18 @@ DATA_BNC_40=data/BNC \
 MODE=full bash scripts/run_4task_40_check.sh
 ```
 
-The paper reports **82.5%** success (66/80) using 40 demonstrations per task. See the [experimental results](https://mik-nuj.github.io/CoFA-project/#results) for comparisons.
+## Results on the real robot
+
+We trained one policy per task with 40 demonstrations and evaluated each final checkpoint on 20 trials. CoFA completed **66 of 80 trials (82.5%)**, 26.25 percentage points above ForceFlow (Table 1).
+
+| Task | Training updates | CoFA successes |
+| --- | ---: | ---: |
+| Box flipping | 25,000 | 18 / 20 |
+| Whiteboard wiping | 50,000 | 15 / 20 |
+| USB insertion | 30,000 | 17 / 20 |
+| BNC assembly | 60,000 | 16 / 20 |
+
+In the [controlled comparison](https://mik-nuj.github.io/CoFA-project/#controlled-results-table) (Table 2), Joint Flow reached 45.0%, CoFA with a dense actor (w/o MoE) reached 65.0%, and full CoFA (w/ MoE) reached 82.5%. The project page includes the [evaluation protocol](https://mik-nuj.github.io/CoFA-project/#protocol), [contact metrics](https://mik-nuj.github.io/CoFA-project/#contact-results-table), and [robustness results](https://mik-nuj.github.io/CoFA-project/#robustness).
 
 ## Code guide
 
@@ -168,4 +180,4 @@ If you use CoFA in your research, please cite the paper.
 
 ## Acknowledgments
 
-We also gratefully acknowledge the technical support provided by PLAIF.
+This work was partly supported by the National Research Foundation of Korea (NRF) (No. RS-2024-00348376), by the Institute of Information & Communications Technology Planning & Evaluation (IITP) (No. RS-2025-02218768, No. RS-2019-II190421), by the National IT Industry Promotion Agency (NIPA) (No. RS-2026-25621569), and by the Industrial Technology Innovation Program (No. RS-2025-25448266) funded by the Korea government (MSIT), the Ministry of Trade, Industry & Energy (MOTIE) and Korea Evaluation Institute of Industrial Technology (KEIT). We also gratefully acknowledge the technical support provided by PLAIF.
