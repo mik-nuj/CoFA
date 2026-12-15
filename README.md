@@ -31,9 +31,7 @@ CoFA is a JAX/Flax policy for contact-rich robot manipulation. It jointly genera
 
 This repository includes the policy, data converter, training and offline inference scripts, and **one USB insertion demonstration**. The full training datasets, trained CoFA checkpoints, external baselines, and lab-specific robot control software are outside this release.
 
-> [!IMPORTANT]
-> **Real-robot deployment** requires low-level compliance control suited to the robot and task. In our experiments, a 100 Hz admittance controller used force/torque feedback while the robot executed CoFA actions at 10 Hz. You must provide the controller and robot interface separately. The offline example runs without either.
-
+> **Real-robot deployment** requires low-level compliance control suited to the robot and task. In our experiments, a 100 Hz admittance controller used force/torque feedback while the robot executed CoFA actions at 10 Hz. You must provide the controller and robot interface separately.
 ## Quick start
 
 The example was tested on Linux with Python 3.12 and CPU JAX. Git is needed to install the pinned FlaxModels revision.
