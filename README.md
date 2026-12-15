@@ -143,13 +143,6 @@ MODE=full bash scripts/run_4task_40_check.sh
 
 We trained one policy per task with 40 demonstrations and evaluated each final checkpoint on 20 trials. CoFA completed **66 of 80 trials (82.5%)**, 26.25 percentage points above ForceFlow (Table 1).
 
-| Task | Training updates | CoFA successes |
-| --- | ---: | ---: |
-| Box flipping | 25,000 | 18 / 20 |
-| Whiteboard wiping | 50,000 | 15 / 20 |
-| USB insertion | 30,000 | 17 / 20 |
-| BNC assembly | 60,000 | 16 / 20 |
-
 In the [controlled comparison](https://mik-nuj.github.io/CoFA-project/#controlled-results-table) (Table 2), Joint Flow reached 45.0%, CoFA with a dense actor (w/o MoE) reached 65.0%, and full CoFA (w/ MoE) reached 82.5%. The project page includes the [evaluation protocol](https://mik-nuj.github.io/CoFA-project/#protocol), [contact metrics](https://mik-nuj.github.io/CoFA-project/#contact-results-table), and [robustness results](https://mik-nuj.github.io/CoFA-project/#robustness).
 
 ## Code guide
