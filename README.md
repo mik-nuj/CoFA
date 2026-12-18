@@ -6,9 +6,9 @@
 
 **Joint generation of robot actions and future force/torque representations**
 
-Yejun Kim, Sunyub Kim, Chanyong Heo, Yusung Kim (corresponding author)<br>
-Department of Artificial Intelligence, Sungkyunkwan University<br>
-Suwon, Republic of Korea
+Yejun Kim<sup>1</sup>, Sunyub Kim<sup>1</sup>, Chanyong Heo<sup>1</sup>, Yusung Kim<sup>1,2&#42;</sup><br>
+<sup>1</sup> Department of Artificial Intelligence, Sungkyunkwan University &nbsp; <sup>2</sup> PLAIF<br>
+<sup>&#42;</sup> Corresponding author
 
 ![AAAI 2027 Main Technical Track](https://img.shields.io/badge/AAAI_2027-Main_Technical_Track-214C8D)
 [![License – Noncommercial research and education](https://img.shields.io/badge/License-Noncommercial_Research_%26_Education-285A55)](#license)
@@ -16,7 +16,7 @@ Suwon, Republic of Korea
 ![JAX 0.11.0](https://img.shields.io/badge/JAX-0.11.0-8257C6)
 ![Flax 0.12.8](https://img.shields.io/badge/Flax-0.12.8-147D78)
 
-[Paper (PDF)](https://mik-nuj.github.io/CoFA-project/CoFA.pdf?v=1ae734c54564) · **[Project Page](https://mik-nuj.github.io/CoFA-project/)** · [Robot Videos](https://mik-nuj.github.io/CoFA-project/#tasks)
+[Paper (PDF)](https://mik-nuj.github.io/CoFA-project/CoFA.pdf?v=4dd4dc76d7c1) · **[Project Page](https://mik-nuj.github.io/CoFA-project/)** · [Robot Videos](https://mik-nuj.github.io/CoFA-project/#tasks)
 
 <a href="https://mik-nuj.github.io/CoFA-project/">
   <img src="docs/project-page-qr.svg" width="164" height="164" alt="Scan or click to open the CoFA project page">
